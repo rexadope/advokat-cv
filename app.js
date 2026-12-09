@@ -186,14 +186,16 @@
   const header = $('#header');
   const progress = $('#progress');
   const heroBg = $('#heroBg');
+  const heroInner = $('.hero__inner');
 
   const onScroll = () => {
     const y = window.scrollY;
     header.classList.toggle('header--solid', y > 40);
     const max = document.documentElement.scrollHeight - innerHeight;
     progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
-    if (!reduceMotion && y < innerHeight * 1.2) {
-      heroBg.style.setProperty('--parallax', `${y * 0.22}px`);
+    if (!reduceMotion) {
+      if (y < innerHeight * 1.2) heroBg.style.setProperty('--parallax', `${y * 0.22}px`);
+      if (heroInner) heroInner.style.setProperty('--hero-out', String(Math.min(1, y / (innerHeight * 0.75)).toFixed(3)));
     }
   };
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -210,6 +212,15 @@
     });
   }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
   $$('.reveal').forEach((el) => io.observe(el));
+
+  /* ---------- scroll scenes: sections light up as they take over the screen ---------- */
+  const sceneIo = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      en.target.classList.toggle('section--active', en.isIntersecting);
+      if (en.isIntersecting) document.body.dataset.scene = en.target.id || 'hero';
+    });
+  }, { threshold: 0.35 });
+  $$('main section').forEach((s) => sceneIo.observe(s));
 
   /* ---------- practice accordion ---------- */
   const rows = $$('.prow');
