@@ -335,7 +335,7 @@
 
     if (!name || !contact) {
       (name ? contactInput : nameInput).focus();
-      return showError('Заполните поля, отмеченные красным.');
+      return showError('Укажите имя и телефон или ник в мессенджере — поля отмечены красным.');
     }
     if (!fd.get('agreed')) return showError('Отметьте согласие на обработку сведений для обратной связи.');
 
