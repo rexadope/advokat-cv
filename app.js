@@ -310,14 +310,33 @@
     errBox.hidden = false;
   };
 
+  const setField = (input, message) => {
+    const err = document.getElementById(`${input.id}Err`);
+    const bad = Boolean(message);
+    input.classList.toggle('is-invalid', bad);
+    input.setAttribute('aria-invalid', String(bad));
+    if (err) {
+      err.textContent = message || '';
+      err.hidden = !bad;
+    }
+  };
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     errBox.hidden = true;
     const fd = new FormData(form);
     const name = (fd.get('name') || '').toString().trim();
     const contact = (fd.get('contact') || '').toString().trim();
+    const nameInput = $('#fName');
+    const contactInput = $('#fContact');
 
-    if (!name || !contact) return showError('Укажите имя и телефон или ник в мессенджере.');
+    setField(nameInput, name ? '' : 'Как к вам обращаться?');
+    setField(contactInput, contact ? '' : 'Телефон, @ник или почта для ответа');
+
+    if (!name || !contact) {
+      (name ? contactInput : nameInput).focus();
+      return showError('Заполните поля, отмеченные красным.');
+    }
     if (!fd.get('agreed')) return showError('Отметьте согласие на обработку сведений для обратной связи.');
 
     const urgencyRaw = fd.get('urgency') === 'urgent';
@@ -342,6 +361,7 @@
     $('#draftText').textContent = text;
     $('#sendTelegram').href = `https://t.me/advokat_naumov?text=${encoded}`;
     $('#sendWhatsapp').href = `https://wa.me/79095372622?text=${encoded}`;
+    $('#sendMailto').href = `mailto:advokatnaumov55@gmail.com?subject=${encodeURIComponent('Обращение с сайта advokat.cv')}&body=${encoded}`;
     result.hidden = false;
     form.hidden = true;
     result.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
@@ -363,6 +383,9 @@
     result.hidden = true;
     form.hidden = false;
     form.reset();
+    setField($('#fName'), '');
+    setField($('#fContact'), '');
+    errBox.hidden = true;
     currentDraft = null;
     form.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
   });
