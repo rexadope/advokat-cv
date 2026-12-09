@@ -19,50 +19,84 @@
       <div class="preloader__inner">
         <span class="preloader__count" id="preloadCount">00</span>
         <div class="preloader__stage">
-          <svg class="gavel" id="gavel" viewBox="0 0 220 170" aria-hidden="true">
+          <svg class="gavel" id="gavel" viewBox="0 0 260 200" aria-hidden="true">
             <defs>
-              <linearGradient id="gGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#f6e3b8" /><stop offset="1" stop-color="#c9a45f" />
+              <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f8e7bf" />
+                <stop offset="0.55" stop-color="#dcbb78" />
+                <stop offset="1" stop-color="#b08b45" />
               </linearGradient>
-              <linearGradient id="gGradH" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#b98f4e" /><stop offset="1" stop-color="#8a6c33" />
+              <linearGradient id="gGoldDark" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#d4b169" />
+                <stop offset="1" stop-color="#8a6a2f" />
               </linearGradient>
-              <linearGradient id="cGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#e6edf3" /><stop offset="1" stop-color="#8e9aa5" />
+              <linearGradient id="gSteel" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#eef4f9" />
+                <stop offset="1" stop-color="#8794a1" />
               </linearGradient>
+              <linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#4b3b18" />
+                <stop offset="1" stop-color="#241d0e" />
+              </linearGradient>
+              <radialGradient id="gGlow" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#d3b06a" stop-opacity="0.2" />
+                <stop offset="1" stop-color="#d3b06a" stop-opacity="0" />
+              </radialGradient>
             </defs>
 
-            <rect class="gavel__block" x="44" y="118" width="76" height="13" rx="5" fill="#3a2f14" />
-            <rect class="gavel__block" x="38" y="131" width="88" height="8" rx="4" fill="#2a2210" />
+            <ellipse cx="130" cy="154" rx="122" ry="58" fill="url(#gGlow)" />
 
-            <g class="cuffs" id="cuffs">
-              <g class="cuff cuff--l">
-                <circle cx="26" cy="112" r="12" fill="none" stroke="url(#cGrad)" stroke-width="3" />
-                <rect x="34" y="105" width="9" height="13" rx="4" fill="#aab6c0" />
+            <rect x="68" y="163" width="124" height="16" rx="6" fill="url(#gWood)" />
+            <rect x="58" y="179" width="144" height="10" rx="5" fill="#1b1508" />
+
+            <g id="hardware">
+              <g class="cuff" data-cx="80" data-cy="150">
+                <circle cx="80" cy="150" r="13" fill="none" stroke="url(#gSteel)" stroke-width="3.4" />
+                <rect x="88" y="145" width="11" height="10" rx="4" fill="#98a5b1" />
               </g>
-              <g class="cuff cuff--r">
-                <circle cx="146" cy="112" r="12" fill="none" stroke="url(#cGrad)" stroke-width="3" />
-                <rect x="129" y="105" width="9" height="13" rx="4" fill="#aab6c0" />
+              <g class="cuff" data-cx="180" data-cy="150">
+                <circle cx="180" cy="150" r="13" fill="none" stroke="url(#gSteel)" stroke-width="3.4" />
+                <rect x="161" y="145" width="11" height="10" rx="4" fill="#98a5b1" />
               </g>
-              <g class="chain" id="chain">
-                <ellipse cx="56" cy="112" rx="8" ry="5.5" fill="none" stroke="url(#cGrad)" stroke-width="2.6" />
-                <ellipse cx="68" cy="112" rx="5.5" ry="8" fill="none" stroke="url(#cGrad)" stroke-width="2.6" />
-                <g class="link-split" id="linkSplit">
-                  <path class="link-half link-half--l" d="M80 105a8 7 0 0 0 0 14" fill="none" stroke="url(#cGrad)" stroke-width="2.6" stroke-linecap="round" />
-                  <path class="link-half link-half--r" d="M80 105a8 7 0 0 1 0 14" fill="none" stroke="url(#cGrad)" stroke-width="2.6" stroke-linecap="round" />
+
+              <g id="chain">
+                <g class="link" data-cx="97" data-cy="150">
+                  <ellipse cx="97" cy="150" rx="8" ry="5.4" fill="none" stroke="url(#gSteel)" stroke-width="2.6" />
                 </g>
-                <ellipse cx="92" cy="112" rx="5.5" ry="8" fill="none" stroke="url(#cGrad)" stroke-width="2.6" />
-                <ellipse cx="104" cy="112" rx="8" ry="5.5" fill="none" stroke="url(#cGrad)" stroke-width="2.6" />
+                <g class="link" data-cx="108" data-cy="150">
+                  <ellipse cx="108" cy="150" rx="5.4" ry="8" fill="none" stroke="url(#gSteel)" stroke-width="2.6" />
+                </g>
+                <g class="link" data-cx="119" data-cy="150">
+                  <ellipse cx="119" cy="150" rx="8" ry="5.4" fill="none" stroke="url(#gSteel)" stroke-width="2.6" />
+                </g>
+                <g class="link link--split" data-cx="130" data-cy="150">
+                  <g class="half" data-cx="130" data-cy="150">
+                    <path d="M130 142a5.4 8 0 0 0 0 16" fill="none" stroke="url(#gSteel)" stroke-width="2.6" stroke-linecap="round" />
+                  </g>
+                  <g class="half" data-cx="130" data-cy="150">
+                    <path d="M130 142a5.4 8 0 0 1 0 16" fill="none" stroke="url(#gSteel)" stroke-width="2.6" stroke-linecap="round" />
+                  </g>
+                </g>
+                <g class="link" data-cx="141" data-cy="150">
+                  <ellipse cx="141" cy="150" rx="8" ry="5.4" fill="none" stroke="url(#gSteel)" stroke-width="2.6" />
+                </g>
+                <g class="link" data-cx="152" data-cy="150">
+                  <ellipse cx="152" cy="150" rx="5.4" ry="8" fill="none" stroke="url(#gSteel)" stroke-width="2.6" />
+                </g>
+                <g class="link" data-cx="163" data-cy="150">
+                  <ellipse cx="163" cy="150" rx="8" ry="5.4" fill="none" stroke="url(#gSteel)" stroke-width="2.6" />
+                </g>
               </g>
             </g>
 
-            <g transform="translate(0,-12)">
-              <g class="gavel__tool" id="gavelTool">
-                <rect x="113" y="87" width="73" height="10" rx="5" fill="url(#gGradH)" />
-                <rect x="54" y="77" width="52" height="30" rx="7" fill="url(#gGrad)" />
-                <rect x="48" y="73" width="13" height="38" rx="6" fill="#e0c489" />
-                <rect x="99" y="73" width="13" height="38" rx="6" fill="#c9a45f" />
-              </g>
+            <g id="tool" transform="translate(248 109) rotate(0)">
+              <rect x="-126" y="-6" width="126" height="12" rx="6" fill="url(#gWood)" />
+              <rect x="-126" y="-5" width="126" height="3.2" rx="1.6" fill="#7a6030" opacity="0.7" />
+              <rect x="-12" y="-9" width="12" height="18" rx="6" fill="#3a2f14" />
+              <rect x="-134" y="-26" width="32" height="52" rx="7" fill="url(#gGold)" />
+              <rect x="-137" y="-34" width="38" height="10" rx="4" fill="#e9d3a1" />
+              <rect x="-137" y="24" width="38" height="10" rx="4" fill="url(#gGoldDark)" />
+              <rect x="-129" y="-22" width="5" height="44" rx="2.5" fill="#fff6e0" opacity="0.4" />
             </g>
           </svg>
           <canvas class="preloader__fx" id="fx" aria-hidden="true"></canvas>
@@ -527,7 +561,7 @@
                 <span>Согласен на обработку указанных сведений для обратной связи</span>
               </label>
 
-              <p class="form__error" id="formError" hidden></p>
+              <p class="form__error" id="formError" role="alert" hidden></p>
               <button class="btn btn--gold magnetic" type="submit">Сформировать обращение</button>
             </form>
 
