@@ -1,0 +1,8 @@
+node_modules
+dist
+advokat-cv-dist.zip
+tsconfig.tsbuildinfo
+.gh-api.cjs
+.gh-pages-build
+*.local
+.DS_Store
