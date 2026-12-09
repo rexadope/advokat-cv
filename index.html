@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Наумов Михаил Михайлович — адвокат, Омск | advokat.cv</title>
+    <meta
+      name="description"
+      content="Адвокат Наумов М. М. — защита по уголовным делам, военное право, семейные и наследственные споры, недвижимость, банкротство, арбитраж. Омск, ул. Серова, 18. Срочный выезд 24/7."
+    />
+    <meta name="theme-color" content="#0a0d11" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0d11'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='26' fill='%23d3b06a' text-anchor='middle'%3EМН%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="fonts.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <noscript><style>.preloader{display:none}.hero__title .line > span{transform:none}.reveal{opacity:1;transform:none}</style></noscript>
+  </head>
+  <body>
+    <div class="preloader" id="preloader" aria-hidden="true">
+      <div class="preloader__inner">
+        <span class="preloader__count" id="preloadCount">00</span>
+        <div class="preloader__stage">
+          <svg class="gavel" id="gavel" viewBox="0 0 220 170" aria-hidden="true">
+            <defs>
+              <linearGradient id="gGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f6e3b8" /><stop offset="1" stop-color="#c9a45f" />
+              </linearGradient>
+              <linearGradient id="gGradH" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#b98f4e" /><stop offset="1" stop-color="#8a6c33" />
+              </linearGradient>
+              <linearGradient id="cGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#e6edf3" /><stop offset="1" stop-color="#8e9aa5" />
+              </linearGradient>
+            </defs>
+
+            <rect class="gavel__block" x="44" y="118" width="76" height="13" rx="5" fill="#3a2f14" />
+            <rect class="gavel__block" x="38" y="131" width="88" height="8" rx="4" fill="#2a2210" />
+
+            <g class="cuffs" id="cuffs">
+              <g class="cuff cuff--l">
+                <circle cx="26" cy="112" r="12" fill="none" stroke="url(#cGrad)" stroke-width="3" />
+                <rect x="34" y="105" width="9" height="13" rx="4" fill="#aab6c0" />
+              </g>
+              <g class="cuff cuff--r">
+                <circle cx="146" cy="112" r="12" fill="none" stroke="url(#cGrad)" stroke-width="3" />
+                <rect x="129" y="105" width="9" height="13" rx="4" fill="#aab6c0" />
+              </g>
+              <g class="chain" id="chain">
+                <ellipse cx="56" cy="112" rx="8" ry="5.5" fill="none" stroke="url(#cGrad)" stroke-width="2.6" />
+                <ellipse cx="68" cy="112" rx="5.5" ry="8" fill="none" stroke="url(#cGrad)" stroke-width="2.6" />
+                <g class="link-split" id="linkSplit">
+                  <path class="link-half link-half--l" d="M80 105a8 7 0 0 0 0 14" fill="none" stroke="url(#cGrad)" stroke-width="2.6" stroke-linecap="round" />
+                  <path class="link-half link-half--r" d="M80 105a8 7 0 0 1 0 14" fill="none" stroke="url(#cGrad)" stroke-width="2.6" stroke-linecap="round" />
+                </g>
+                <ellipse cx="92" cy="112" rx="5.5" ry="8" fill="none" stroke="url(#cGrad)" stroke-width="2.6" />
+                <ellipse cx="104" cy="112" rx="8" ry="5.5" fill="none" stroke="url(#cGrad)" stroke-width="2.6" />
+              </g>
+            </g>
+
+            <g transform="translate(0,-12)">
+              <g class="gavel__tool" id="gavelTool">
+                <rect x="113" y="87" width="73" height="10" rx="5" fill="url(#gGradH)" />
+                <rect x="54" y="77" width="52" height="30" rx="7" fill="url(#gGrad)" />
+                <rect x="48" y="73" width="13" height="38" rx="6" fill="#e0c489" />
+                <rect x="99" y="73" width="13" height="38" rx="6" fill="#c9a45f" />
+              </g>
+            </g>
+          </svg>
+          <canvas class="preloader__fx" id="fx" aria-hidden="true"></canvas>
+          <span class="preloader__flash" id="flash"></span>
+          <span class="preloader__ring" id="ring"></span>
+        </div>
+        <span class="preloader__name">Адвокат Наумов Михаил Михайлович</span>
+        <span class="preloader__bar"><i id="preloadBar"></i></span>
+      </div>
+    </div>
+
+    <div class="cursor" id="cursor" aria-hidden="true"></div>
+    <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+
+    <header class="header" id="header">
+      <a class="header__brand" href="#top" aria-label="На главную">
+        <span class="header__monogram">МН</span>
+        <span class="header__brandtext">advokat<b>.cv</b></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <a href="#practice">Практики</a>
+        <a href="#about">Подход</a>
+        <a href="#process">Порядок работы</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+      <a class="header__phone" href="tel:+79095372622">+7 909 537-26-22</a>
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero__bg" id="heroBg" aria-hidden="true"></div>
+        <div class="hero__veil" aria-hidden="true"></div>
+        <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="grain" aria-hidden="true"></div>
+
+        <div class="hero__inner container">
+          <p class="kicker reveal">
+            <span class="kicker__line"></span>
+            Адвокат · Адвокатская палата Омской области
+          </p>
+          <h1 class="hero__title" id="heroTitle">
+            <span class="line"><span>Наумов</span></span>
+            <span class="line"><span>Михаил</span></span>
+            <span class="line accent"><span>Михайлович</span></span>
+          </h1>
+          <p class="hero__lead reveal">
+            Защита по уголовным делам, военное право, семейные и наследственные
+            конфликты, сделки с недвижимостью, банкротство и арбитражные споры бизнеса.
+          </p>
+          <div class="hero__actions reveal">
+            <a class="btn btn--gold magnetic" href="#contact">Записаться на консультацию</a>
+            <a class="btn btn--ghost magnetic" href="tel:+79095372622">
+              Срочная помощь — <b>24/7</b>
+            </a>
+          </div>
+          <ul class="hero__meta reveal">
+            <li>г. Омск, ул. Серова, 18</li>
+            <li>Пн–Сб 09:00–21:00</li>
+            <li>Онлайн — вся Россия</li>
+          </ul>
+        </div>
+
+        <svg class="emblem" viewBox="0 0 200 200" aria-hidden="true">
+          <path class="emblem__draw" d="M100 24v132" />
+          <path class="emblem__draw" d="M40 60h120" />
+          <path class="emblem__draw" d="M40 60 22 104a22 22 0 0 0 36 0Z" />
+          <path class="emblem__draw" d="M160 60l-18 44a22 22 0 0 0 36 0Z" />
+          <path class="emblem__draw" d="M64 168h72" />
+          <path class="emblem__draw" d="M76 156h48" />
+        </svg>
+
+        <a class="scroll-cue" href="#practice" aria-label="Прокрутить вниз"><span></span></a>
+      </section>
+
+      <!-- MARQUEE -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Защита при задержании</span><i>◆</i><span>Обыск и допрос</span><i>◆</i>
+          <span>Военное право</span><i>◆</i><span>Раздел имущества</span><i>◆</i>
+          <span>Наследственные споры</span><i>◆</i><span>Банкротство</span><i>◆</i>
+          <span>Арбитраж</span><i>◆</i><span>Военная ипотека</span><i>◆</i>
+          <span>Защита бизнеса</span><i>◆</i>
+          <span>Защита при задержании</span><i>◆</i><span>Обыск и допрос</span><i>◆</i>
+          <span>Военное право</span><i>◆</i><span>Раздел имущества</span><i>◆</i>
+          <span>Наследственные споры</span><i>◆</i><span>Банкротство</span><i>◆</i>
+          <span>Арбитраж</span><i>◆</i><span>Военная ипотека</span><i>◆</i>
+          <span>Защита бизнеса</span><i>◆</i>
+        </div>
+      </div>
+
+      <!-- PRACTICE -->
+      <section class="section" id="practice">
+        <div class="container">
+          <header class="section__head">
+            <p class="kicker reveal"><span class="kicker__line"></span>Практики</p>
+            <h2 class="section__title reveal">Шесть направлений.<br /><em>Одна линия защиты.</em></h2>
+          </header>
+
+          <div class="practice" id="practiceList">
+            <article class="prow reveal" data-open="false">
+              <button class="prow__head" aria-expanded="false">
+                <span class="prow__code">01</span>
+                <span class="prow__name">Уголовное право и защита</span>
+                <span class="prow__tag">Защита на доследственной проверке, следствии и в суде</span>
+                <span class="prow__arrow" aria-hidden="true"></span>
+              </button>
+              <div class="prow__body">
+                <div class="prow__grid">
+                  <div>
+                    <h4>Ситуации, где нужен адвокат сейчас</h4>
+                    <ul>
+                      <li>Вызов на допрос или опрос в СК, МВД, ФСБ</li>
+                      <li>Обыск в офисе или по месту жительства</li>
+                      <li>Задержание и избрание меры пресечения</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4>Что делает адвокат</h4>
+                    <ul>
+                      <li>Срочное вступление в дело и участие во всех следственных действиях</li>
+                      <li>Защита в судах всех инстанций, обжалование приговоров и УДО</li>
+                      <li>Защита бизнеса по экономическим и должностным составам (ст. 159, 160, 199 УК РФ)</li>
+                    </ul>
+                  </div>
+                </div>
+                <p class="prow__focus">УПК РФ · ст. 48 Конституции РФ · позиция с первой минуты контакта со следствием</p>
+              </div>
+            </article>
+
+            <article class="prow reveal" data-open="false">
+              <button class="prow__head" aria-expanded="false">
+                <span class="prow__code">02</span>
+                <span class="prow__name">Военное право</span>
+                <span class="prow__tag">Военнослужащие, призывники, мобилизованные и их семьи</span>
+                <span class="prow__arrow" aria-hidden="true"></span>
+              </button>
+              <div class="prow__body">
+                <div class="prow__grid">
+                  <div>
+                    <h4>Срочные ситуации</h4>
+                    <ul>
+                      <li>Отказ в проведении ВВК или занижение категории годности</li>
+                      <li>Споры о выплатах, льготах и статусе ветерана</li>
+                      <li>Угроза привлечения по делам против военной службы</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4>Что делает адвокат</h4>
+                    <ul>
+                      <li>Защита в гарнизонных и окружных военных судах</li>
+                      <li>Оспаривание решений призывных комиссий и заключений ВВК</li>
+                      <li>Взыскание довольствия и страховых выплат, военная ипотека (НИС)</li>
+                    </ul>
+                  </div>
+                </div>
+                <p class="prow__focus">ФЗ № 76 «О статусе военнослужащих» · ФЗ № 53 · глава 33 УК РФ · военные суды РФ</p>
+              </div>
+            </article>
+
+            <article class="prow reveal" data-open="false">
+              <button class="prow__head" aria-expanded="false">
+                <span class="prow__code">03</span>
+                <span class="prow__name">Семейные и гражданские дела</span>
+                <span class="prow__tag">Деликатное и твёрдое разрешение личных конфликтов</span>
+                <span class="prow__arrow" aria-hidden="true"></span>
+              </button>
+              <div class="prow__body">
+                <div class="prow__grid">
+                  <div>
+                    <h4>Срочные ситуации</h4>
+                    <ul>
+                      <li>Скрытие или вывод общего имущества при разводе</li>
+                      <li>Споры о месте жительства ребёнка и порядке общения</li>
+                      <li>Пропуск срока принятия наследства, оспаривание завещания</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4>Что делает адвокат</h4>
+                    <ul>
+                      <li>Раздел имущества, долей бизнеса и кредитов; брачные договоры</li>
+                      <li>Алименты в долях и твёрдой сумме, споры о детях</li>
+                      <li>Наследственные споры: сроки, завещания, обязательная доля</li>
+                    </ul>
+                  </div>
+                </div>
+                <p class="prow__focus">СК РФ · разделы III и V ГК РФ · ГПК РФ · досудебное урегулирование и суд</p>
+              </div>
+            </article>
+
+            <article class="prow reveal" data-open="false">
+              <button class="prow__head" aria-expanded="false">
+                <span class="prow__code">04</span>
+                <span class="prow__name">Недвижимость и земля</span>
+                <span class="prow__tag">Правовая проверка объектов и защита собственности</span>
+                <span class="prow__arrow" aria-hidden="true"></span>
+              </button>
+              <div class="prow__body">
+                <div class="prow__grid">
+                  <div>
+                    <h4>Зачем проверка у адвоката</h4>
+                    <ul>
+                      <li>Банк и риелтор не оценивают риск оспаривания сделки по банкротным основаниям (ст. 61.2)</li>
+                      <li>Скрытые наследственные претензии и брачно-семейные риски</li>
+                      <li>Корпоративные ограничения продавца</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4>Что делает адвокат</h4>
+                    <ul>
+                      <li>Правовой аудит объекта и сделки до передачи денег</li>
+                      <li>Сопровождение купли-продажи, приватизации, выдела долей</li>
+                      <li>Судебная защита прав собственности и земельных границ</li>
+                    </ul>
+                  </div>
+                </div>
+                <p class="prow__focus">ГК РФ · Земельный кодекс РФ · ФЗ № 218 «О государственной регистрации недвижимости»</p>
+              </div>
+            </article>
+
+            <article class="prow reveal" data-open="false">
+              <button class="prow__head" aria-expanded="false">
+                <span class="prow__code">05</span>
+                <span class="prow__name">Банкротство и долги</span>
+                <span class="prow__tag">Списание долгов, защита активов и субсидиарная защита</span>
+                <span class="prow__arrow" aria-hidden="true"></span>
+              </button>
+              <div class="prow__body">
+                <div class="prow__grid">
+                  <div>
+                    <h4>Срочные ситуации</h4>
+                    <ul>
+                      <li>Кредиторы и коллекторы давят на должника или семью</li>
+                      <li>Грозит субсидиарная ответственность директора или учредителя</li>
+                      <li>Оспаривание сделок должника</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4>Что делает адвокат</h4>
+                    <ul>
+                      <li>Сопровождение процедур банкротства граждан и компаний</li>
+                      <li>Анализ финансовой истории, доказывание добросовестности решений</li>
+                      <li>Защита активов и снижение ответственности контролирующих лиц</li>
+                    </ul>
+                  </div>
+                </div>
+                <p class="prow__focus">ФЗ № 127 «О несостоятельности (банкротстве)» · АПК РФ</p>
+              </div>
+            </article>
+
+            <article class="prow reveal" data-open="false">
+              <button class="prow__head" aria-expanded="false">
+                <span class="prow__code">06</span>
+                <span class="prow__name">Корпоративное право и арбитраж</span>
+                <span class="prow__tag">Собственники, договоры и споры бизнеса</span>
+                <span class="prow__arrow" aria-hidden="true"></span>
+              </button>
+              <div class="prow__body">
+                <div class="prow__grid">
+                  <div>
+                    <h4>Срочные ситуации</h4>
+                    <ul>
+                      <li>Корпоративный конфликт между партнёрами</li>
+                      <li>Претензии контрагентов и налоговые споры</li>
+                      <li>Срыв крупного договора или поставки</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4>Что делает адвокат</h4>
+                    <ul>
+                      <li>Договорная работа и досудебные претензии, обеспечительные меры</li>
+                      <li>Представительство в арбитражных судах</li>
+                      <li>Защита интересов собственников и корпоративные переговоры</li>
+                    </ul>
+                  </div>
+                </div>
+                <p class="prow__focus">АПК РФ · ГК РФ · ФЗ об ООО и АО · налоговое законодательство</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="section section--tint" id="about">
+        <div class="container about">
+          <div class="about__text">
+            <p class="kicker reveal"><span class="kicker__line"></span>Подход</p>
+            <h2 class="section__title reveal">Последовательная защита<br /><em>без шаблонных обещаний</em></h2>
+            <p class="reveal">
+              Объём поручения, стратегия и условия вознаграждения закрепляются в соглашении
+              об оказании юридической помощи до начала работы по делу. Конфиденциальность
+              действует с первого обращения — ст. 8 ФЗ № 63 «Об адвокатской деятельности».
+            </p>
+            <p class="reveal">
+              4-й филиал ННО «Омская областная коллегия адвокатов». Очный приём в адвокатском
+              кабинете в Омске, защищённые онлайн-консультации по всей России, выезд при
+              задержании и обыске — круглосуточно.
+            </p>
+          </div>
+          <div class="about__stats">
+            <div class="stat reveal"><b class="stat__num">6</b><span>направлений практики</span></div>
+            <div class="stat reveal"><b class="stat__num">24/7</b><span>срочный выезд при задержании и обыске</span></div>
+            <div class="stat reveal"><b class="stat__num">09–21</b><span>приём, Пн–Сб</span></div>
+            <div class="stat reveal"><b class="stat__num">РФ</b><span>онлайн-консультации и документы для любого региона</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROCESS -->
+      <section class="section" id="process">
+        <div class="container">
+          <header class="section__head">
+            <p class="kicker reveal"><span class="kicker__line"></span>Порядок ведения дела</p>
+            <h2 class="section__title reveal">Четыре шага — <em>от тревоги к результату</em></h2>
+          </header>
+          <ol class="steps">
+            <li class="step reveal">
+              <span class="step__num">I</span>
+              <h3>Первичный разбор и адвокатская тайна</h3>
+              <p>Изучаем обстоятельства и фиксируем процессуальные сроки. Конфиденциальность действует с первого обращения.</p>
+            </li>
+            <li class="step reveal">
+              <span class="step__num">II</span>
+              <h3>Правовой аудит документов</h3>
+              <p>Проверяем материалы следствия, договоры, заключения ВВК, судебные акты и реестры требований на нарушения и точки защиты.</p>
+            </li>
+            <li class="step reveal">
+              <span class="step__num">III</span>
+              <h3>Позиция и досудебные меры</h3>
+              <p>Адвокатские запросы, ходатайства, претензии, обеспечительные меры и согласованная линия поведения на следствии.</p>
+            </li>
+            <li class="step reveal">
+              <span class="step__num">IV</span>
+              <h3>Представительство и обжалование</h3>
+              <p>Защита в судах общей юрисдикции, военных и арбитражных судах, обжалование решений и контроль исполнения.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section section--tint" id="faq">
+        <div class="container container--narrow">
+          <header class="section__head">
+            <p class="kicker reveal"><span class="kicker__line"></span>Вопросы и ответы</p>
+            <h2 class="section__title reveal">Что спрашивают <em>чаще всего</em></h2>
+          </header>
+
+          <div class="faq" id="faqList">
+            <details class="fitem reveal">
+              <summary>Как быстро адвокат может вступить в дело при задержании или обыске?<span class="fitem__icon"></span></summary>
+              <div class="fitem__body"><p>По экстренным ситуациям связь и координация начинаются немедленно. Важно не подписывать объяснения и протоколы до прибытия защитника и воспользоваться правом по ст. 51 Конституции РФ.</p></div>
+            </details>
+            <details class="fitem reveal">
+              <summary>С какими вопросами военного права можно обратиться дистанционно?<span class="fitem__icon"></span></summary>
+              <div class="fitem__body"><p>Правовой анализ контрактов, рапортов и заключений ВВК, жалобы в военную прокуратуру, иски в гарнизонный военный суд, заявления на перерасчёт довольствия и выплат.</p></div>
+            </details>
+            <details class="fitem reveal">
+              <summary>Распространяется ли адвокатская тайна на первичную консультацию?<span class="fitem__icon"></span></summary>
+              <div class="fitem__body"><p>Да. Любые сведения, сообщённые адвокату в ходе консультации и дальнейшей работы, охраняются адвокатской тайной с момента обращения — ст. 8 ФЗ № 63.</p></div>
+            </details>
+            <details class="fitem reveal">
+              <summary>Зачем проверять недвижимость у адвоката, если сделку ведёт риелтор или банк?<span class="fitem__icon"></span></summary>
+              <div class="fitem__body"><p>Банк и риелтор не оценивают риск оспаривания сделки по банкротным основаниям (ст. 61.2), скрытые наследственные претензии, корпоративные ограничения продавца или брачно-семейные риски. Правовой аудит выявляет угрозы до передачи денег.</p></div>
+            </details>
+            <details class="fitem reveal">
+              <summary>Можно ли защититься от субсидиарной ответственности директора?<span class="fitem__icon"></span></summary>
+              <div class="fitem__body"><p>Да, при своевременном вступлении в дело: анализируем финансовую историю компании, доказываем добросовестность управленческих решений и разделяем рыночные факторы и действия контролирующих лиц.</p></div>
+            </details>
+            <details class="fitem reveal">
+              <summary>Работаете ли вы с клиентами из других городов России?<span class="fitem__icon"></span></summary>
+              <div class="fitem__body"><p>Да. Первичная консультация, правовой аудит и подготовка позиции доступны онлайн для любого региона РФ. По ключевым процессам возможен выезд на следственные действия и заседания.</p></div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="section contact" id="contact">
+        <div class="aurora aurora--dim" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="container">
+          <header class="section__head">
+            <p class="kicker reveal"><span class="kicker__line"></span>Контакты</p>
+            <h2 class="section__title reveal">Первый шаг — <em>один звонок</em></h2>
+          </header>
+
+          <div class="contact__grid">
+            <div class="contact__cards">
+              <a class="ccard reveal magnetic" href="tel:+79095372622">
+                <span class="ccard__label">Телефон · круглосуточно</span>
+                <span class="ccard__value">+7 909 537-26-22</span>
+              </a>
+              <a class="ccard reveal magnetic" href="mailto:advokatnaumov55@gmail.com">
+                <span class="ccard__label">Почта</span>
+                <span class="ccard__value">advokatnaumov55@gmail.com</span>
+              </a>
+              <div class="ccard reveal">
+                <span class="ccard__label">Кабинет</span>
+                <span class="ccard__value">644020, Омск, ул. Серова, 18</span>
+              </div>
+              <div class="ccard reveal">
+                <span class="ccard__label">Режим</span>
+                <span class="ccard__value">Пн–Сб 09:00–21:00 · выезд 24/7</span>
+              </div>
+            </div>
+
+            <form class="form reveal" id="consultForm" novalidate>
+              <h3>Записаться на приём</h3>
+              <p class="form__sub">Заполните анкету — с первого обращения действует адвокатская тайна (ст. 8 ФЗ № 63).</p>
+
+              <div class="form__row">
+                <label>
+                  <span>Ваше имя *</span>
+                  <input type="text" name="name" required autocomplete="name" placeholder="Иван Иванович" />
+                </label>
+                <label>
+                  <span>Телефон или ник в мессенджере *</span>
+                  <input type="text" name="contact" required placeholder="+7 … / @username" />
+                </label>
+              </div>
+
+              <label>
+                <span>Направление</span>
+                <select name="practice">
+                  <option value="criminal" selected>Уголовное право и защита</option>
+                  <option value="military">Военное право</option>
+                  <option value="family-civil">Семейные и гражданские дела</option>
+                  <option value="real-estate">Недвижимость и земля</option>
+                  <option value="bankruptcy">Банкротство и долги</option>
+                  <option value="corporate">Корпоративное право и арбитраж</option>
+                </select>
+              </label>
+
+              <fieldset class="form__choice">
+                <legend>Ситуация</legend>
+                <label class="chip"><input type="radio" name="urgency" value="standard" checked /><i></i>Плановая консультация</label>
+                <label class="chip chip--hot"><input type="radio" name="urgency" value="urgent" /><i></i>Срочно (задержание, обыск, ВВК, арест)</label>
+              </fieldset>
+
+              <fieldset class="form__choice">
+                <legend>Куда ответить</legend>
+                <label class="chip"><input type="radio" name="channel" value="Telegram" checked /><i></i>Telegram</label>
+                <label class="chip"><input type="radio" name="channel" value="WhatsApp" /><i></i>WhatsApp</label>
+                <label class="chip"><input type="radio" name="channel" value="Телефонный звонок" /><i></i>Звонок</label>
+                <label class="chip"><input type="radio" name="channel" value="Email" /><i></i>Почта</label>
+              </fieldset>
+
+              <label>
+                <span>Суть вопроса</span>
+                <textarea name="message" rows="3" placeholder="Коротко: что случилось и что нужно"></textarea>
+              </label>
+
+              <label class="agree">
+                <input type="checkbox" name="agreed" checked />
+                <i></i>
+                <span>Согласен на обработку указанных сведений для обратной связи</span>
+              </label>
+
+              <p class="form__error" id="formError" hidden></p>
+              <button class="btn btn--gold magnetic" type="submit">Сформировать обращение</button>
+            </form>
+
+            <div id="formResult" hidden>
+              <div class="form form--done">
+                <div class="form__success">
+                  <svg viewBox="0 0 24 24" class="form__check" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <div>
+                    <h3>Обращение сформировано</h3>
+                    <p>Черновик сохранён в этом браузере. Отправьте готовый текст адвокату удобным способом:</p>
+                  </div>
+                </div>
+                <pre class="form__preview" id="draftText"></pre>
+                <div class="form__send">
+                  <a class="btn btn--gold magnetic" id="sendTelegram" href="#" target="_blank" rel="noopener">Отправить в Telegram</a>
+                  <a class="btn btn--ghost magnetic" id="sendWhatsapp" href="#" target="_blank" rel="noopener">Отправить в WhatsApp</a>
+                  <button class="btn btn--ghost magnetic" id="copyDraft" type="button">Скопировать текст</button>
+                </div>
+                <button class="form__again" id="againBtn" type="button">← Заполнить новую анкету</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="socials reveal" id="socials">
+            <a href="https://t.me/advokat_naumov" target="_blank" rel="noopener">Telegram<i>@advokat_naumov</i></a>
+            <a href="https://vk.com/advokat_naumov" target="_blank" rel="noopener">ВКонтакте<i>vk.com/advokat_naumov</i></a>
+            <a href="https://chat.whatsapp.com/GRD470ViW5p6iQGCq9xer2" target="_blank" rel="noopener">WhatsApp<i>сообщество</i></a>
+            <a href="https://instagram.com/advokat_naumov" target="_blank" rel="noopener">Instagram<i>@advokat_naumov</i></a>
+            <a href="https://max.ru/channel_advokatlow" target="_blank" rel="noopener">MAX<i>канал</i></a>
+            <a href="https://facebook.com/advokat_naumov" target="_blank" rel="noopener">Facebook<i>страница</i></a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="container footer__in">
+          <span class="footer__brand">МН · advokat.cv</span>
+          <p>Наумов Михаил Михайлович — адвокат, 4-й филиал ННО «Омская областная коллегия адвокатов». Информация на сайте не является публичной офертой и не заменяет консультацию.</p>
+          <span class="footer__year">© <b id="year"></b> · Омск</span>
+        </div>
+      </footer>
+    </main>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
