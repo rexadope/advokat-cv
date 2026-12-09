@@ -5,26 +5,11 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
-  /* ---------- preloader (gavel intro) ---------- */
-  const preloader = $('#preloader');
-  const bar = $('#preloadBar');
-  const count = $('#preloadCount');
-  const tool = $('#tool');
-  const hardware = $('#hardware');
-  const flash = $('#flash');
-  const fxRing = $('#ring');
-  const canvas = $('#fx');
+  /* ---------- hero reveal (no intro animation) ---------- */
+  const canvas = null;
 
-  const finishPreload = () => {
-    preloader.classList.add('preloader--done');
-    document.body.classList.remove('no-scroll');
-    $('#heroTitle')?.classList.add('hero__title--in');
-  };
-
-  setTimeout(finishPreload, 6000);
-
-  const HITS = [700, 1400, 2150];
-  const INTRO_END = 2700;
+  document.body.classList.remove('no-scroll');
+  $('#heroTitle')?.classList.add('hero__title--in');
 
   const timers = [];
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
@@ -144,166 +129,10 @@
     }
   };
 
-  const EASE = {
-    linear: (t) => t,
-    inCubic: (t) => t * t * t,
-    outCubic: (t) => 1 - Math.pow(1 - t, 3),
-    inOutSine: (t) => 0.5 - 0.5 * Math.cos(Math.PI * t),
-  };
-
-  /* swing timeline in ms; each downswing ends exactly on a hit, held for two frames */
-  const SEGS = [
-    [0, 240, 0, 26, 'outCubic'],
-    [240, 380, 26, 26.8, 'inOutSine'],
-    [380, 700, 26.8, -1.2, 'inCubic'],
-    [700, 742, -1.2, -1.2, 'linear'],
-    [742, 842, -1.2, 10, 'outCubic'],
-    [842, 1000, 10, 26, 'inOutSine'],
-    [1000, 1100, 26, 26.8, 'inOutSine'],
-    [1100, 1400, 26.8, -1.2, 'inCubic'],
-    [1400, 1442, -1.2, -1.2, 'linear'],
-    [1442, 1542, -1.2, 11, 'outCubic'],
-    [1542, 1710, 11, 27.5, 'inOutSine'],
-    [1710, 1800, 27.5, 28, 'inOutSine'],
-    [1800, 2150, 28, -1.4, 'inCubic'],
-    [2150, 2192, -1.4, -1.4, 'linear'],
-    [2192, 2292, -1.4, 13, 'outCubic'],
-    [2292, 2560, 13, 4, 'inOutSine'],
-  ];
-
-  const angleAt = (t) => {
-    if (t <= 0) return SEGS[0][2];
-    for (const [a, b, from, to, ease] of SEGS) {
-      if (t <= b) return from + (to - from) * EASE[ease]((t - a) / (b - a));
-    }
-    return SEGS[SEGS.length - 1][3];
-  };
-
-  const linkEls = $$('#chain .link').filter((el) => !el.classList.contains('link--split'));
-  const halfEls = $$('#chain .half');
-  const cuffEls = $$('#hardware .cuff');
-
-  const replayClass = (el, cls) => {
-    if (!el) return;
-    el.classList.remove(cls);
-    void el.getBoundingClientRect();
-    el.classList.add(cls);
-  };
-
-  const buildFragments = () => {
-    const list = [];
-    halfEls.forEach((el, i) => {
-      list.push({ el, vx: i ? 175 : -175, vy: -125, spin: i ? 340 : -340, delay: 0, fade: 640 });
-    });
-    linkEls.forEach((el, i) => {
-      list.push({ el, vx: rnd(-48, 48), vy: rnd(-16, 42), spin: rnd(-170, 170), delay: 6 + i * 10, fade: 720 });
-    });
-    cuffEls.forEach((el, i) => {
-      list.push({ el, vx: i ? 64 : -64, vy: rnd(-8, 16), spin: i ? 95 : -95, delay: 20 + i * 18, fade: 780 });
-    });
-    return list.map((f) => ({ ...f, cx: Number(f.el.dataset.cx), cy: Number(f.el.dataset.cy) }));
-  };
-
-  const intro = { t0: 0, raf: 0, hit: 0, frags: [], breakAt: 0, shockAt: -1e6 };
-
-  const impact = (n) => {
-    replayClass(flash, 'preloader__flash--on');
-    replayClass(fxRing, 'preloader__ring--on');
-    if (n < 3) {
-      intro.shockAt = performance.now() - intro.t0;
-      burst({ n: 14 + n * 5, power: 0.8 + n * 0.14, kinds: ['spark'] });
-      return;
-    }
-    intro.breakAt = performance.now();
-    intro.frags = buildFragments();
-    burst({ n: 44, power: 1.45, kinds: ['spark', 'spark', 'shard'] });
-    burst({ n: 28, power: 1.05, kinds: ['confetti', 'confetti', 'spark'] });
-  };
-
-  const introFrame = (now) => {
-    const t = now - intro.t0;
-
-    tool.setAttribute('transform', `translate(248 109) rotate(${angleAt(t).toFixed(3)})`);
-
-    if (t - intro.shockAt < 340) {
-      const p = 1 - (t - intro.shockAt) / 340;
-      const a = 2.4 * p * p;
-      hardware.setAttribute('transform', `translate(0 ${(Math.sin((t - intro.shockAt) * 0.115) * a).toFixed(2)})`);
-    } else if (hardware.hasAttribute('transform') && !intro.breakAt) {
-      hardware.removeAttribute('transform');
-    }
-
-    const shown =
-      t >= HITS[2] ? 100 : Math.min(99, Math.round((1 - Math.pow(1 - Math.min(1, t / HITS[2]), 2.2)) * 99));
-    count.textContent = String(shown).padStart(2, '0');
-    bar.style.transform = `scaleX(${shown / 100})`;
-
-    while (intro.hit < HITS.length && t >= HITS[intro.hit]) {
-      intro.hit += 1;
-      impact(intro.hit);
-    }
-
-    if (intro.frags.length) {
-      intro.frags = intro.frags.filter((f) => (now - intro.breakAt - f.delay) / 1000 < f.fade / 1000);
-      for (const f of intro.frags) {
-        const age = (now - intro.breakAt - f.delay) / 1000;
-        if (age < 0) continue;
-        f.el.setAttribute(
-          'transform',
-          `translate(${(f.vx * age).toFixed(2)} ${(f.vy * age + 600 * age * age).toFixed(2)}) rotate(${(f.spin * age).toFixed(1)} ${f.cx} ${f.cy})`
-        );
-        f.el.setAttribute('opacity', Math.max(0, 1 - (age * 1000) / f.fade).toFixed(3));
-      }
-    }
-
-    intro.raf = t < INTRO_END || intro.frags.length ? requestAnimationFrame(introFrame) : 0;
-  };
-
-  const playIntro = () => {
-    clearTimers();
-    cancelAnimationFrame(intro.raf);
-    intro.raf = 0;
-    intro.hit = 0;
-    intro.frags = [];
-    intro.breakAt = 0;
-    intro.shockAt = -1e6;
-    particles.length = 0;
-    if (ctx && fxW) {
-      ctx.setTransform(fxDpr, 0, 0, fxDpr, 0, 0);
-      ctx.clearRect(0, 0, fxW, fxH);
-    }
-    tool.setAttribute('transform', 'translate(248 109) rotate(0)');
-    hardware.removeAttribute('transform');
-    [...linkEls, ...halfEls, ...cuffEls].forEach((el) => {
-      el.removeAttribute('transform');
-      el.removeAttribute('opacity');
-    });
-    flash.classList.remove('preloader__flash--on');
-    fxRing.classList.remove('preloader__ring--on');
-    preloader.classList.remove('preloader--done');
-    document.body.classList.add('no-scroll');
-    count.textContent = '00';
-    bar.style.transform = 'scaleX(0)';
-    intro.t0 = performance.now();
-    intro.raf = requestAnimationFrame(introFrame);
-    later(finishPreload, INTRO_END + 300);
-  };
-
-  document.body.classList.add('no-scroll');
-  if (reduceMotion) {
-    count.textContent = '100';
-    bar.style.transform = 'scaleX(1)';
-    flash.classList.add('preloader__flash--on');
-    setTimeout(finishPreload, 900);
-  } else {
-    setTimeout(playIntro, 60);
-  }
-
   const brand = document.querySelector('.header__brand');
-  if (brand && !reduceMotion) {
+  if (brand) {
     brand.addEventListener('click', () => {
       if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'smooth' });
-      setTimeout(playIntro, 240);
     });
   }
 
